@@ -1,0 +1,38 @@
+<app-shell activeSection="dashboard" title="Overview" description="Your personal fitness overview">
+  <div class="dashboard-content">
+    <app-dashboard-hero [today]="today"></app-dashboard-hero>
+    <app-dashboard-analytics [metrics]="metrics" [week]="week" [today]="today"></app-dashboard-analytics>
+
+    <section class="bottom-grid">
+      <article class="panel workout-panel" id="workout-plan">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR NEXT MOVE</p><h2>A little strength, a lot of momentum</h2></div>
+          <span class="workout-badge">SAMPLE PLAN</span>
+        </div>
+        <div class="workout-content">
+          <div class="workout-visual" aria-hidden="true"><span class="visual-ring"></span><span class="visual-core">↗</span><i></i><b></b></div>
+          <div class="workout-details"><p>STRENGTH · 28 MIN</p><h3>Full-body foundation</h3><span>Balanced, beginner-friendly and easy to adapt to your day.</span><a routerLink="/coach">Build a workout with AI <span>↗</span></a></div>
+          <div class="workout-score"><span>EFFORT</span><strong>MODERATE</strong><small>6 movements</small></div>
+        </div>
+      </article>
+
+      <article class="panel coach-preview">
+        <div class="coach-preview-top"><span class="coach-orb">✳</span><span class="online-status"><i></i> READY WHEN YOU ARE</span></div>
+        <p class="eyebrow">YOUR PERSONAL AI COACH</p>
+        <h2>Clarity for your<br>next best move.</h2>
+        <p class="coach-copy">Get a little perspective on your training, recovery, or goals.</p>
+        <a class="coach-link" routerLink="/coach">Start a conversation <span>↗</span></a>
+        <div class="coach-decoration" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <section class="nutrition-strip panel">
+      <div class="nutrition-mark" aria-hidden="true">◉</div>
+      <div class="nutrition-copy"><p class="eyebrow">NOURISH YOUR PROGRESS</p><h2>Good energy starts with good choices.</h2><p>Explore a sample day of meals, macros and hydration.</p></div>
+      <div class="nutrition-macros" aria-label="Illustrative nutrition goals"><span><i></i> PROTEIN <strong>72g</strong></span><span><i></i> CARBS <strong>118g</strong></span><span><i></i> FATS <strong>38g</strong></span></div>
+      <a class="nutrition-link" routerLink="/nutrition" aria-label="Explore nutrition">→</a>
+    </section>
+
+    <footer class="dashboard-footnote">All activity, readiness and nutrition values shown are sample UI data—not personal health measurements.</footer>
+  </div>
+</app-shell>

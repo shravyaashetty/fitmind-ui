@@ -1,0 +1,57 @@
+<main class="auth-page">
+  <app-auth-visual
+    eyebrow="A MORE INTENTIONAL KIND OF PROGRESS"
+    heading="Start where"
+    highlight="you are."
+    description="Build a routine that feels like yours. Every meaningful journey begins with one small step.">
+  </app-auth-visual>
+
+  <section class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="form-intro">
+        <span class="welcome-tag">YOUR JOURNEY STARTS HERE</span>
+        <h2>Create your space<span>.</span></h2>
+        <p>A few details to get you moving.</p>
+      </div>
+
+      <form #registerForm="ngForm" (ngSubmit)="onRegister()">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" name="fullName" [(ngModel)]="fullName" placeholder="How should we call you?" autocomplete="name" required>
+          <small class="field-hint">Your current sign-up service saves email and password only.</small>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="you@example.com" autocomplete="email" required email>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+            <button type="button" class="password-toggle" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? 'HIDE' : 'SHOW' }}</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="Enter your password again" autocomplete="new-password" required>
+        </div>
+
+        @if (errorMessage) {
+          <p class="form-message error-message" role="alert">{{ errorMessage }}</p>
+        }
+        @if (successMessage) {
+          <p class="form-message success-message" role="status">{{ successMessage }}</p>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="registerForm.invalid || isLoading" [attr.aria-busy]="isLoading">
+          <span>{{ isLoading ? 'Creating your account...' : 'Create your account' }}</span>
+          @if (!isLoading) { <span aria-hidden="true">↗</span> }
+        </button>
+      </form>
+
+      <p class="signup-prompt">Already have an account? <a routerLink="/login">Sign in <span aria-hidden="true">→</span></a></p>
+      <div class="privacy-note"><span aria-hidden="true">◈</span> Your wellness journey is personal. Your data stays yours.</div>
+    </div>
+    <p class="form-footer">A more intentional kind of progress.</p>
+  </section>
+</main>

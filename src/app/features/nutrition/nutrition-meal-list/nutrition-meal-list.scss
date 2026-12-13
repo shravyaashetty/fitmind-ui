@@ -1,0 +1,18 @@
+:host { display: block; min-width: 0; }
+.eyebrow { margin: 0; color: #788a8a; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-heading h2 { margin: 4px 0 0; font: 700 16px 'Manrope', sans-serif; letter-spacing: -.4px; }
+.sample-chip { padding: 5px 7px; border: 1px solid rgba(183,247,92,.15); border-radius: 6px; color: #afca90; font-size: 6px; letter-spacing: .6px; }
+.meal-list { display: grid; gap: 9px; }
+.meal-card { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 9px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, rgba(19,29,36,.95), rgba(14,22,28,.95)); transition: border-color .2s ease, transform .2s ease; }
+.meal-card:hover { transform: translateY(-2px); border-color: rgba(72,229,178,.2); }
+.meal-art { position: relative; display: grid; width: 70px; height: 70px; flex: 0 0 70px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: radial-gradient(circle at 50% 45%, rgba(255,207,129,.2), transparent 60%), #242c2a; }
+.meal-art.berry { background: radial-gradient(circle at 54% 46%, rgba(216,93,131,.28), transparent 48%), linear-gradient(145deg, #30242b, #1d2929); }.meal-art.greens { background: radial-gradient(circle at 45% 50%, rgba(100,196,131,.25), transparent 52%), linear-gradient(145deg, #1d302d, #202a27); }.meal-art.citrus { background: radial-gradient(circle at 52% 47%, rgba(255,180,79,.28), transparent 51%), linear-gradient(145deg, #342c20, #222b27); }
+.meal-art > small { position: absolute; right: 5px; bottom: 4px; color: rgba(231,239,229,.48); font-size: 4px; letter-spacing: .6px; }
+.plate { position: relative; width: 43px; height: 43px; border: 1px solid rgba(245,247,228,.48); border-radius: 50%; background: radial-gradient(circle, rgba(244,235,212,.74) 0 38%, rgba(225,227,208,.42) 40% 56%, rgba(255,255,255,.07) 58%); box-shadow: 0 4px 9px rgba(0,0,0,.26); }
+.plate i, .plate b, .plate em, .plate span { position: absolute; display: block; width: 8px; height: 7px; border-radius: 50%; background: #d66b86; }.plate i { top: 10px; left: 12px; }.plate b { top: 14px; right: 8px; width: 7px; height: 6px; background: #9c4a70; }.plate em { bottom: 9px; left: 10px; width: 12px; height: 6px; background: #79a979; }.plate span { right: 12px; bottom: 8px; width: 6px; height: 6px; background: #d0a956; }
+.greens .plate i, .greens .plate b { background: #71a978; }.greens .plate em { background: #c9b95c; }.greens .plate span { background: #71a978; }.citrus .plate i, .citrus .plate b { background: #e29b42; }.citrus .plate em { background: #b6733d; }.citrus .plate span { background: #91a05d; }
+.meal-info { min-width: 0; flex: 1; }.meal-time { color: #82918f; font-size: 6px; letter-spacing: .5px; }.meal-info h3 { overflow: hidden; margin: 5px 0 4px; color: #e0e9e4; font: 600 11px 'Manrope', sans-serif; text-overflow: ellipsis; white-space: nowrap; }.meal-info p { overflow: hidden; margin: 0; color: #829093; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.meal-calories { display: grid; justify-items: end; gap: 3px; }.meal-calories strong { color: #d2ded7; font: 600 12px 'Manrope', sans-serif; }.meal-calories small { color: #748286; font-size: 6px; }.meal-arrow { padding: 0 4px; color: #8ba184; font-size: 12px; }
+@media (max-width: 600px) { .meal-card { gap: 8px; padding: 7px; }.meal-art { width: 56px; height: 56px; flex-basis: 56px; }.plate { transform: scale(.82); }.meal-arrow { padding: 0 1px; } }
+@media (prefers-reduced-motion: reduce) { .meal-card { transition: none; } }

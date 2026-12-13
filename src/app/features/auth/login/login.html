@@ -1,0 +1,45 @@
+<main class="auth-page">
+  <app-auth-visual
+    eyebrow="YOUR PERSONAL WELLNESS SPACE"
+    heading="Stronger starts"
+    highlight="with knowing you."
+    description="Move with intention. Recover with care. Let your next chapter start here.">
+  </app-auth-visual>
+
+  <section class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="form-intro">
+        <span class="welcome-tag">WELCOME BACK</span>
+        <h2>Good to see you<span>.</span></h2>
+        <p>Pick up where your wellness journey left off.</p>
+      </div>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="you@example.com" autocomplete="email" required email>
+        </div>
+        <div class="field">
+          <div class="field-heading"><label for="password">Password</label></div>
+          <div class="password-field">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? 'HIDE' : 'SHOW' }}</button>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <p class="form-message error-message" role="alert">{{ errorMessage }}</p>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="loginForm.invalid || isLoading" [attr.aria-busy]="isLoading">
+          <span>{{ isLoading ? 'Signing in...' : 'Sign in to your space' }}</span>
+          @if (!isLoading) { <span aria-hidden="true">↗</span> }
+        </button>
+      </form>
+
+      <p class="signup-prompt">New to FitMind? <a routerLink="/register">Create your account <span aria-hidden="true">→</span></a></p>
+      <div class="privacy-note"><span aria-hidden="true">◈</span> Your wellness journey is personal. Your data stays yours.</div>
+    </div>
+    <p class="form-footer">A more intentional kind of progress.</p>
+  </section>
+</main>

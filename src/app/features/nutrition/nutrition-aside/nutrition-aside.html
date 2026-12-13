@@ -1,0 +1,19 @@
+<aside class="nutrition-aside">
+  <article class="hydration-card">
+    <div class="section-heading"><div><p class="eyebrow">HYDRATION</p><h2>A little more water</h2></div><span class="water-icon" aria-hidden="true">≈</span></div>
+    <div class="water-total"><strong>{{ (waterGlasses * 0.3).toFixed(1) }}</strong><span> / 3.0 L</span></div>
+    <div class="water-glasses" role="img" [attr.aria-label]="waterGlasses + ' of 10 illustrative glasses of water'">
+      @for (glass of [1,2,3,4,5,6,7,8,9,10]; track glass) { <span [class.filled]="glass <= waterGlasses"></span> }
+    </div>
+    <div class="water-caption"><span>{{ waterGlasses }} of 10 glasses</span><span>Illustrative only</span></div>
+    <button type="button" class="water-button" (click)="addWater()" [disabled]="waterGlasses === 10">+ Add a glass <span>↗</span></button>
+  </article>
+
+  <article class="diet-coach-card">
+    <div class="diet-orb" aria-hidden="true"><i>✳</i><span></span></div>
+    <p class="eyebrow">A KINDER WAY TO EAT</p>
+    <h2>Small changes<br>can feel like a lot.</h2>
+    <p>Find meal ideas that fit your routine, preferences, and the way you want to feel.</p>
+    <span class="coach-preview-label">DIET CONSULTANT PREVIEW</span>
+  </article>
+</aside>

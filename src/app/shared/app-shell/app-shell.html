@@ -1,0 +1,62 @@
+<div class="app-frame">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" routerLink="/dashboard" aria-label="FitMind AI dashboard">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>fitmind<span class="brand-ai">.ai</span></span>
+    </a>
+
+    <p class="nav-caption">YOUR SPACE</p>
+    <nav class="navigation">
+      @for (item of navigation; track item.label) {
+        <a
+          class="nav-link"
+          [class.active]="activeSection === item.label.toLowerCase().replace(' ', '-')"
+          [routerLink]="item.path"
+          [fragment]="item.fragment"
+          [attr.aria-current]="activeSection === item.label.toLowerCase().replace(' ', '-') ? 'page' : null">
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+          @if (item.label === 'AI Coach') {
+            <span class="nav-new">AI</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="device-card">
+        <span class="device-orbit" aria-hidden="true">⌁</span>
+        <div>
+          <strong>Your data, your pace</strong>
+          <span>Connect a wearable anytime</span>
+        </div>
+        <span class="device-arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="sidebar-profile">
+        <span class="avatar">S</span>
+        <span class="profile-copy"><strong>Your profile</strong><small>Personal space</small></span>
+        <span class="profile-more" aria-hidden="true">···</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div class="page-heading">
+        <span class="mobile-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>fitmind<span class="brand-ai">.ai</span></span>
+        <h1>{{ title }}</h1>
+        <p>{{ description }}</p>
+      </div>
+      <div class="top-actions">
+        <span class="today-chip"><span class="live-dot"></span> Your personal space</span>
+        <button class="notification-button" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <span class="avatar top-avatar" aria-label="Profile">S</span>
+      </div>
+    </header>
+
+    <ng-content />
+  </main>
+</div>

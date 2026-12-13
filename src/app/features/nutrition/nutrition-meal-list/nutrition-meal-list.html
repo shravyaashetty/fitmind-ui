@@ -1,0 +1,15 @@
+<section class="meal-section">
+  <div class="section-heading"><div><p class="eyebrow">A DAY ON YOUR PLATE</p><h2>Meal inspiration</h2></div><span class="sample-chip">EXAMPLE MENU</span></div>
+  <div class="meal-list">
+    @for (meal of meals; track meal.id) {
+      <article class="meal-card">
+        <div class="meal-art" [class.berry]="meal.art === 'berry'" [class.greens]="meal.art === 'greens'" [class.citrus]="meal.art === 'citrus'" aria-hidden="true">
+          <div class="plate"><i></i><b></b><em></em><span></span></div><small>{{ meal.type }}</small>
+        </div>
+        <div class="meal-info"><span class="meal-time">{{ meal.time }} · {{ meal.type }}</span><h3>{{ meal.name }}</h3><p>{{ meal.description }}</p></div>
+        <div class="meal-calories"><strong>{{ meal.calories }}</strong><small>kcal · sample</small></div>
+        <span class="meal-arrow" aria-hidden="true">↗</span>
+      </article>
+    }
+  </div>
+</section>
