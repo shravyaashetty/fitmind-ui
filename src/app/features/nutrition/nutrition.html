@@ -1,0 +1,43 @@
+<app-shell activeSection="nutrition" title="Nutrition" description="Nourish your energy, one choice at a time">
+  <div class="nutrition-page">
+    <section class="nutrition-hero">
+      <div class="nutrition-hero-copy">
+        <p class="eyebrow"><span></span> YOUR DAILY NOURISHMENT</p>
+        <h2>Feel good<br>from the <em>inside.</em></h2>
+        <p>A balanced day is built one thoughtful choice at a time.</p>
+        <span class="date-pill">{{ today | date:'EEEE, MMMM d' }}</span>
+      </div>
+      <div class="calorie-ring" role="img" aria-label="Illustrative calorie progress: 1,460 of 2,200 calories">
+        <div><span class="ring-caption">SAMPLE INTAKE</span><strong>1,460</strong><span class="ring-target">of 2,200 kcal</span><small>illustrative goal</small></div>
+      </div>
+      <div class="nutrition-hero-note"><span>✦</span> A guide, not a rulebook.</div>
+    </section>
+
+    <div class="nutrition-disclaimer"><span>i</span> All food and nutrient values are illustrative examples, not logged meals or health advice.</div>
+
+    <section class="macro-section" aria-label="Illustrative macronutrient progress">
+      <div class="section-heading"><div><p class="eyebrow">BALANCED BY DESIGN</p><h2>Your macro rhythm</h2></div><span class="sample-chip">SAMPLE DATA</span></div>
+      <div class="macro-grid">
+        @for (macro of macros; track macro.name) {
+          <article class="macro-card" [class.lime]="macro.tone === 'lime'" [class.mint]="macro.tone === 'mint'" [class.violet]="macro.tone === 'violet'">
+            <div class="macro-ring" [style.--progress]="macro.progress + '%'">
+              <div><strong>{{ macro.amount }}</strong><small>eaten</small></div>
+            </div>
+            <div class="macro-details"><span>{{ macro.name }}</span><strong>{{ macro.amount }} <small>/ {{ macro.target }}</small></strong><div class="macro-track"><i [style.width.%]="macro.progress"></i></div><small>{{ macro.progress }}% of illustrative target</small></div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <div class="nutrition-layout">
+      <app-nutrition-meal-list [meals]="meals"></app-nutrition-meal-list>
+      <app-nutrition-aside></app-nutrition-aside>
+    </div>
+
+    <section class="meal-plan-card">
+      <div class="plan-art" aria-hidden="true"><div></div><span>◉</span><i></i><b></b></div>
+      <div class="plan-copy"><p class="eyebrow">A SAMPLE DAY, MADE SIMPLE</p><h2>Your gentle meal-plan preview</h2><p>Balanced inspiration for a steady, satisfying day. Personal plans aren't connected yet.</p></div>
+      <div class="plan-stat"><strong>3</strong><span>MEALS</span></div><div class="plan-stat"><strong>2</strong><span>SNACKS</span></div>
+    </section>
+  </div>
+</app-shell>

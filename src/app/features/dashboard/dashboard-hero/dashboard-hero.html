@@ -1,0 +1,29 @@
+<section class="hero-card" aria-labelledby="welcome-heading">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR FITNESS, IN FOCUS</p>
+    <h2 id="welcome-heading">Make today<br>count<span>.</span></h2>
+    <p class="hero-description">A little progress each day adds up to remarkable results. Let’s find your rhythm.</p>
+    <div class="hero-meta">
+      <span class="date-pill">{{ today | date:'EEEE, MMMM d' }}</span>
+      <span class="hero-divider"></span>
+      <span>YOUR DAILY RESET</span>
+    </div>
+    <a class="primary-action" routerLink="/coach">Talk to your AI coach <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="hero-art" aria-label="Abstract illustration of an athlete in motion">
+    <div class="art-glow"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-disc"></div>
+    <svg class="athlete" viewBox="0 0 300 310" role="img" aria-labelledby="athlete-title">
+      <title id="athlete-title">Athlete silhouette in a running pose</title>
+      <defs><linearGradient id="runner-fill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d5ff91"/><stop offset="1" stop-color="#56d8a2"/></linearGradient></defs>
+      <circle cx="163" cy="48" r="20" fill="url(#runner-fill)"/>
+      <path d="M143 76c11-10 33-9 42 5l13 42-29 20-42-21 7-35c1-5 4-9 9-11Z" fill="url(#runner-fill)"/>
+      <path d="m138 89-36 24-29-8-10 9 44 14 48-24m35-6 30 19 25-1 6 11-43 4-33-19" fill="none" stroke="url(#runner-fill)" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
+      <path d="m151 129-35 42 7 43 23 38m31-113 34 29 24 36-10 14-40-29-31-23" fill="none" stroke="url(#runner-fill)" stroke-linecap="round" stroke-linejoin="round" stroke-width="19"/>
+      <path d="m122 248-18 17 7 8 38-10m76-49 17 16 15-2 2-8-23-15" fill="none" stroke="#d5ff91" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+    </svg>
+    <div class="art-note"><span class="art-note-icon">✳</span><span><strong>YOUR MOMENTUM</strong><small>BUILDING EVERY DAY</small></span><i></i></div>
+    <div class="art-float"><span>DAILY READINESS</span><strong>82<small>%</small></strong><div><i></i></div></div>
+  </div>
+  <span class="hero-grain" aria-hidden="true"></span>
+</section>

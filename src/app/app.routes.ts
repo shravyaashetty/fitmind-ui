@@ -18,6 +18,16 @@ export const routes: Routes = [
       import('./features/dashboard/dashboard').then(m => m.Dashboard)
   },
   {
+    path: 'coach',
+    loadComponent: () =>
+      import('./features/coach/coach').then(m => m.Coach)
+  },
+  {
+    path: 'nutrition',
+    loadComponent: () =>
+      import('./features/nutrition/nutrition').then(m => m.Nutrition)
+  },
+  {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'

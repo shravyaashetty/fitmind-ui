@@ -1,103 +1,57 @@
+<main class="auth-page">
+  <app-auth-visual
+    eyebrow="A MORE INTENTIONAL KIND OF PROGRESS"
+    heading="Start where"
+    highlight="you are."
+    description="Build a routine that feels like yours. Every meaningful journey begins with one small step.">
+  </app-auth-visual>
 
-<div class="register-page">
+  <section class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="form-intro">
+        <span class="welcome-tag">YOUR JOURNEY STARTS HERE</span>
+        <h2>Create your space<span>.</span></h2>
+        <p>A few details to get you moving.</p>
+      </div>
 
-  <div class="register-card">
+      <form #registerForm="ngForm" (ngSubmit)="onRegister()">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" name="fullName" [(ngModel)]="fullName" placeholder="How should we call you?" autocomplete="name" required>
+          <small class="field-hint">Your current sign-up service saves email and password only.</small>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="you@example.com" autocomplete="email" required email>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+            <button type="button" class="password-toggle" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? 'HIDE' : 'SHOW' }}</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="Enter your password again" autocomplete="new-password" required>
+        </div>
 
-    <div class="brand">
-      <div class="brand-icon">F</div>
-      <span>FitMind <strong>AI</strong></span>
+        @if (errorMessage) {
+          <p class="form-message error-message" role="alert">{{ errorMessage }}</p>
+        }
+        @if (successMessage) {
+          <p class="form-message success-message" role="status">{{ successMessage }}</p>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="registerForm.invalid || isLoading" [attr.aria-busy]="isLoading">
+          <span>{{ isLoading ? 'Creating your account...' : 'Create your account' }}</span>
+          @if (!isLoading) { <span aria-hidden="true">↗</span> }
+        </button>
+      </form>
+
+      <p class="signup-prompt">Already have an account? <a routerLink="/login">Sign in <span aria-hidden="true">→</span></a></p>
+      <div class="privacy-note"><span aria-hidden="true">◈</span> Your wellness journey is personal. Your data stays yours.</div>
     </div>
-
-    <div class="heading">
-      <h1>Create your account</h1>
-      <p>Start building a healthier and stronger you.</p>
-    </div>
-
-    
-<form #registerForm="ngForm"
-      (ngSubmit)="onRegister()">
-
-  <label for="fullName">Full name</label>
-  <input
-    id="fullName"
-    type="text"
-    name="fullName"
-    [(ngModel)]="fullName"
-    placeholder="Enter your full name"
-    required
-  >
-
-  <label for="email">Email address</label>
-  <input
-    id="email"
-    type="email"
-    name="email"
-    [(ngModel)]="email"
-    placeholder="you@example.com"
-    required
-    email
-  >
-
-  <label for="password">Password</label>
-
-  <div class="password-wrapper">
-    <input
-      id="password"
-      [type]="showPassword ? 'text' : 'password'"
-      name="password"
-      [(ngModel)]="password"
-      placeholder="Minimum 8 characters"
-      required
-      minlength="8"
-    >
-
-    <button
-      type="button"
-      class="visibility-button"
-      (click)="togglePassword()">
-      {{ showPassword ? 'Hide' : 'Show' }}
-    </button>
-  </div>
-
-  <label for="confirmPassword">Confirm password</label>
-  <input
-    id="confirmPassword"
-    type="password"
-    name="confirmPassword"
-    [(ngModel)]="confirmPassword"
-    placeholder="Re-enter your password"
-    required
-  >
-
-  @if (errorMessage) {
-    <p class="error-message">{{ errorMessage }}</p>
-  }
-
-  @if (successMessage) {
-    <p class="success-message">{{ successMessage }}</p>
-  }
-
-  <button
-    class="register-button"
-    type="submit"
-    [disabled]="registerForm.invalid || isLoading">
-
-    {{ isLoading ? 'Creating account...' : 'Create account' }}
-
-  </button>
-
-</form>
-
-
-    <p class="login-text">
-      Already have an account?
-      <a routerLink="/login">Sign in</a>
-    </p>
-
-  </div>
-
-  <p class="footer-text">
-    Your health. Your goals. Your journey.
-  </p>
-
-</div>
+    <p class="form-footer">A more intentional kind of progress.</p>
+  </section>
+</main>

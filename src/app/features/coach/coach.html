@@ -1,0 +1,66 @@
+<app-shell activeSection="ai-coach" title="AI Coach" description="A thoughtful partner for your next best move">
+  <div class="coach-page">
+    <section class="coach-heading">
+      <div>
+        <p class="eyebrow"><span></span> YOUR PERSONAL WELLNESS COMPANION</p>
+        <h2>Make space for<br><em>better questions.</em></h2>
+        <p>Bring your goals, routines, and roadblocks. Your coach can help you think through the next step.</p>
+      </div>
+      <div class="coach-signal" aria-hidden="true">
+        <div class="signal-orbit orbit-a"></div><div class="signal-orbit orbit-b"></div>
+        <div class="signal-core"><span>✳</span></div>
+        <i class="signal-dot dot-a"></i><i class="signal-dot dot-b"></i><i class="signal-dot dot-c"></i>
+        <div class="signal-label"><span></span> AI COACH PREVIEW</div>
+      </div>
+    </section>
+
+    <div class="coach-layout">
+      <section class="chat-panel" aria-label="AI coach conversation preview">
+        <header class="chat-header">
+          <div class="coach-identity">
+            <span class="identity-orb" aria-hidden="true">✳</span>
+            <span><strong>Mindful Coach</strong><small><i></i> Your personal guide</small></span>
+          </div>
+          <span class="preview-tag">PREVIEW</span>
+        </header>
+
+        <div class="chat-body" aria-live="polite">
+          @if (messages.length === 0) {
+            <div class="welcome-message">
+              <span class="message-spark" aria-hidden="true">✳</span>
+              <p class="message-kicker">A NOTE TO BEGIN</p>
+              <h3>Your path is yours.<br>Let’s make it feel achievable.</h3>
+              <p>Start with one thing you’d like to feel better about. A small, honest question is a great place to begin.</p>
+              <span class="message-example-label">EXAMPLE PROMPTS</span>
+              <div class="prompt-list">
+                @for (prompt of prompts; track prompt) {
+                  <button type="button" class="prompt-chip" (click)="usePrompt(prompt)">{{ prompt }} <span aria-hidden="true">↗</span></button>
+                }
+              </div>
+            </div>
+          } @else {
+            <div class="conversation">
+              <p class="conversation-note">LOCAL PREVIEW · NO AI SERVICE CONNECTED</p>
+              @for (message of messages; track message.id) {
+                <div class="user-message"><span>{{ message.text }}</span></div>
+              }
+              <div class="preview-reply"><span class="identity-mini" aria-hidden="true">✳</span><p>Your note is saved in this preview. Connect an AI chat service to receive a personalized reply.</p></div>
+            </div>
+          }
+        </div>
+
+        @if (notice) {
+          <p class="chat-notice" role="status">{{ notice }}</p>
+        }
+        <form class="composer" (ngSubmit)="sendMessage()">
+          <label class="sr-only" for="coach-message">Message your coach</label>
+          <textarea id="coach-message" name="message" [(ngModel)]="draft" rows="1" placeholder="Share what’s on your mind..." (keydown.enter)="sendMessage(); $event.preventDefault()"></textarea>
+          <button type="submit" [disabled]="!draft.trim()" aria-label="Send message">↑</button>
+          <p><span>↳</span> Your message stays in this local preview.</p>
+        </form>
+      </section>
+
+      <app-coach-context></app-coach-context>
+    </div>
+  </div>
+</app-shell>

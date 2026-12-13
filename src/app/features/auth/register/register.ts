@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { Auth } from '../../../core/services/auth';
+import { AuthVisual } from '../auth-visual/auth-visual';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink],
+  imports: [AuthVisual, FormsModule, RouterLink],
   templateUrl: './register.html',
   styleUrl: './register.scss'
 })
