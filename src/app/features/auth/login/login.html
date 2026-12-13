@@ -1,0 +1,76 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <span>FitMind <strong>AI</strong></span>
+    </div>
+
+    <div class="heading">
+      <h1>Welcome back</h1>
+      <p>Your journey to a healthier you continues here.</p>
+    </div>
+
+    <button class="google-button" type="button">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </button>
+
+    <div class="divider">
+      <span>OR CONTINUE WITH EMAIL</span>
+    </div>
+
+    <form (submit)="$event.preventDefault(); onLogin()">
+
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="you@example.com"
+        [(ngModel)]="email"
+        name="email"
+        required
+      >
+
+      <div class="password-heading">
+        <label for="password">Password</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter your password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      >
+      @if (errorMessage) {
+       <p class="error-message">{{ errorMessage }}</p>
+      }
+
+    <button
+    class="login-button"
+    type="submit"
+    [disabled]="isLoading">
+
+    {{ isLoading ? 'Signing in...' : 'Sign in' }}
+
+    </button>
+
+    </form>
+
+    <p class="register-text">
+      Don't have an account?
+      <a routerLink="/register">Create account</a>
+    </p>
+
+  </div>
+
+  <p class="footer-text">
+    Your health. Your goals. Your journey.
+  </p>
+
+</div>

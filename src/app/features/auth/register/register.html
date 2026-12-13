@@ -1,0 +1,103 @@
+
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <span>FitMind <strong>AI</strong></span>
+    </div>
+
+    <div class="heading">
+      <h1>Create your account</h1>
+      <p>Start building a healthier and stronger you.</p>
+    </div>
+
+    
+<form #registerForm="ngForm"
+      (ngSubmit)="onRegister()">
+
+  <label for="fullName">Full name</label>
+  <input
+    id="fullName"
+    type="text"
+    name="fullName"
+    [(ngModel)]="fullName"
+    placeholder="Enter your full name"
+    required
+  >
+
+  <label for="email">Email address</label>
+  <input
+    id="email"
+    type="email"
+    name="email"
+    [(ngModel)]="email"
+    placeholder="you@example.com"
+    required
+    email
+  >
+
+  <label for="password">Password</label>
+
+  <div class="password-wrapper">
+    <input
+      id="password"
+      [type]="showPassword ? 'text' : 'password'"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="Minimum 8 characters"
+      required
+      minlength="8"
+    >
+
+    <button
+      type="button"
+      class="visibility-button"
+      (click)="togglePassword()">
+      {{ showPassword ? 'Hide' : 'Show' }}
+    </button>
+  </div>
+
+  <label for="confirmPassword">Confirm password</label>
+  <input
+    id="confirmPassword"
+    type="password"
+    name="confirmPassword"
+    [(ngModel)]="confirmPassword"
+    placeholder="Re-enter your password"
+    required
+  >
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p class="success-message">{{ successMessage }}</p>
+  }
+
+  <button
+    class="register-button"
+    type="submit"
+    [disabled]="registerForm.invalid || isLoading">
+
+    {{ isLoading ? 'Creating account...' : 'Create account' }}
+
+  </button>
+
+</form>
+
+
+    <p class="login-text">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+
+  </div>
+
+  <p class="footer-text">
+    Your health. Your goals. Your journey.
+  </p>
+
+</div>

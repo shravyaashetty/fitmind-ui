@@ -1,0 +1,126 @@
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <span>FitMind <strong>AI</strong></span>
+    </div>
+
+    <p class="menu-heading">MENU</p>
+
+    <nav>
+      <a class="nav-item active">
+        <span>▦</span> Dashboard
+      </a>
+
+      <a class="nav-item">
+        <span>🏋️</span> Workouts
+      </a>
+
+      <a class="nav-item">
+        <span>🥗</span> Nutrition
+      </a>
+
+      <a class="nav-item">
+        <span>📈</span> Progress
+      </a>
+
+      <a class="nav-item">
+        <span>🤖</span> AI Coach
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="nav-item">
+        <span>⚙️</span> Settings
+      </a>
+      <a class="nav-item" routerLink="/login">
+        <span>↪</span> Logout
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h2>Dashboard</h2>
+        <p>Your personal fitness overview</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">S</div>
+        <span>My Profile</span>
+      </div>
+    </header>
+
+    <section class="welcome-section">
+      <div>
+        <p class="eyebrow">YOUR FITNESS JOURNEY</p>
+        <h1>{{ userName }}</h1>
+        <p>Small steps today. Stronger you tomorrow.</p>
+      </div>
+
+      <div class="welcome-icon">🌿</div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <h2>Today's Activity</h2>
+        <p>Here's how your day is going.</p>
+      </div>
+      <span class="date">{{ today | date:'EEEE, MMM d' }}</span>
+    </section>
+
+    <section class="activity-grid">
+
+      @for (activity of activities; track activity.name) {
+        <div class="activity-card">
+
+          <div class="activity-icon">
+            {{ activity.icon }}
+          </div>
+
+          <h3>{{ activity.name }}</h3>
+
+          <p class="activity-value">{{ activity.value }}</p>
+
+          <p class="activity-goal">
+            Goal: {{ activity.goal }}
+          </p>
+
+        </div>
+      }
+
+    </section>
+
+    <section class="bottom-grid">
+
+      <div class="content-card">
+        <h2>Today's Workout</h2>
+        <p class="muted">Your workout plan will appear here.</p>
+
+        <div class="workout-placeholder">
+          <span>🏋️</span>
+          <div>
+            <h3>Ready to get started?</h3>
+            <p>Your AI-generated workout plan is coming soon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card coach-card">
+        <span class="coach-icon">🤖</span>
+        <h2>Meet your AI Coach</h2>
+        <p>Your intelligent fitness companion is here to help you reach your goals.</p>
+        <button type="button">Explore AI Coach</button>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
