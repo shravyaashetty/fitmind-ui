@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 interface NavigationItem {
@@ -15,9 +15,10 @@ interface NavigationItem {
   styleUrl: './app-shell.scss'
 })
 export class AppShell {
-  @Input() activeSection = 'dashboard';
-  @Input() title = 'Dashboard';
-  @Input() description = 'Your personal fitness overview';
+  readonly activeSection = input('dashboard');
+  readonly title = input('Dashboard');
+  readonly description = input('Your personal fitness overview');
+  readonly menuOpen = signal(false);
 
   readonly navigation: NavigationItem[] = [
     { label: 'Dashboard', icon: '⌂', path: '/dashboard' },
@@ -26,4 +27,8 @@ export class AppShell {
     { label: 'Workouts', icon: '↗', path: '/dashboard', fragment: 'workout-plan' },
     { label: 'Progress', icon: '▥', path: '/dashboard', fragment: 'progress' }
   ];
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
 }

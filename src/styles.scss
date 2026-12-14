@@ -34,6 +34,22 @@ body {
   color: var(--text);
 }
 
+::view-transition-old(root) {
+  animation: route-exit .18s ease both;
+}
+
+::view-transition-new(root) {
+  animation: route-enter .34s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes route-exit {
+  to { opacity: 0; transform: scale(.995); }
+}
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.995); }
+}
+
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
@@ -51,5 +67,9 @@ a { color: inherit; }
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
   }
 }
