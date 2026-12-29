@@ -1,65 +1,87 @@
-<app-shell activeSection="ai-coach" title="Your AI coaching studio" description="One thoughtful next step, guided by the right specialist.">
-  <div class="coach-page">
-    <section class="coach-heading">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-pulse"></span> YOUR PERSONAL AI WELLNESS STUDIO</p>
-        <h2>Find your next<br><em>strong, steady step.</em></h2>
-        <p>Four specialist perspectives, thoughtfully brought together for your everyday wellness journey.</p>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div class="hero-core"><span>✳</span></div>
-      </div>
-    </section>
-
-    <app-coach-context
-      (specialistSelected)="selectSpecialist($event)"
-      (reportSelected)="selectBloodReport($event)"
-      [reportName]="reportName"
-      [reportNotice]="reportNotice"
-      [activeSpecialist]="activeSpecialist?.name ?? ''">
-    </app-coach-context>
-
-    @for (specialist of activeSpecialist ? [activeSpecialist] : []; track specialist.name) {
-      <section class="specialist-workspace" animate.enter="specialist-slide-in" aria-live="polite">
-        <span class="workspace-sigil">{{ specialist.icon }}</span>
-        <div>
-          <p class="eyebrow">SPECIALIST WORKSPACE · UI PREVIEW</p>
-          <h2>{{ specialist.name }}</h2>
-          <p>{{ specialist.detail }}. Your conversation below is a local example, not personalized advice.</p>
-        </div>
-        <span class="workspace-state"><i></i> FOCUS SELECTED</span>
-      </section>
+<app-shell activeSection="ai-coach" title="AI Coach" description="A focused space for your fitness and wellness questions.">
+  <div class="coach-layout" [class.sidebar-collapsed]="sidebarCollapsed">
+    @if (historyOpen || contextOpen) {
+      <button class="panel-backdrop" type="button" aria-label="Close side panel" (click)="historyOpen = false; contextOpen = false"></button>
     }
 
-    <div class="workspace-heading">
-      <div><p class="eyebrow">YOUR PRIVATE SPACE</p><h2>Coach conversation</h2></div>
-      <button class="new-chat" type="button" (click)="startNewChat()"><span>＋</span> New conversation</button>
-    </div>
+    <aside class="history-sidebar" [class.mobile-open]="historyOpen" aria-label="Conversation history">
+      <div class="sidebar-heading">
+        <span class="sidebar-label">WORKSPACE</span>
+        <button class="collapse-button" type="button" [attr.aria-label]="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!sidebarCollapsed" (click)="sidebarCollapsed = !sidebarCollapsed">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+        </button>
+      </div>
+      <button class="new-conversation" type="button" (click)="startNewChat()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New conversation</span>
+      </button>
 
-    <section class="chat-panel" aria-label="FitMind AI Coach conversation">
-      <header class="chat-header">
-        <div class="coach-identity">
-          <span class="identity-orb" aria-hidden="true"><i>✳</i><b></b></span>
-          <span>
-            <strong>{{ activeSpecialist?.name ?? 'FitMind AI Coach' }}</strong>
-            <small><i></i> {{ activeSpecialist ? 'Specialist workspace · Local preview' : 'Your fitness &amp; nutrition companion' }}</small>
-          </span>
+      <div class="history-section">
+        <span class="section-caption">RECENT</span>
+        <div class="history-list">
+          @for (conversation of conversations; track conversation.id) {
+            <button class="history-item" type="button" [class.selected]="conversation.id === activeConversationId" [attr.aria-current]="conversation.id === activeConversationId ? 'page' : null" (click)="selectConversation(conversation)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8M8 14h5"/><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/></svg>
+              <span class="history-copy"><strong>{{ conversation.title }}</strong><small>{{ formatTimestamp(conversation.updatedAt) }}</small></span>
+            </button>
+          }
         </div>
-        <span class="demo-badge"><i></i> INTERACTIVE PREVIEW</span>
+      </div>
+
+      <div class="specialist-section">
+        <span class="section-caption">SPECIALISTS</span>
+        @for (specialist of specialists; track specialist.name) {
+          <button class="specialist-item" type="button" [class.selected]="activeSpecialist?.name === specialist.name" [attr.aria-pressed]="activeSpecialist?.name === specialist.name" (click)="selectSpecialist(specialist)">
+            <span class="specialist-icon" [class]=" 'specialist-icon ' + specialist.tone " aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                @switch (specialist.icon) {
+                  @case ('dumbbell') { <path d="M6.5 8v8M4 9.5v5M17.5 8v8M20 9.5v5M6.5 12h11"/> }
+                  @case ('apple') { <path d="M12 8.5c-1.6-2-5.5-1.5-6 2-.8 4.7 2.4 8.5 5 8.5.5 0 .8-.3 1-.3s.5.3 1 .3c2.6 0 5.8-3.8 5-8.5-.5-3.5-4.4-4-6-2ZM12 8c0-2 1.2-3.5 3.5-4"/> }
+                  @case ('moon') { <path d="M19.5 15.5A8 8 0 0 1 8.5 4.5a8.5 8.5 0 1 0 11 11Z"/> }
+                  @default { <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/> }
+                }
+              </svg>
+            </span>
+            <span class="specialist-copy"><strong>{{ specialist.name }}</strong><small>{{ specialist.detail }}</small></span>
+            @if (activeSpecialist?.name === specialist.name) { <span class="selected-dot"></span> }
+          </button>
+        }
+      </div>
+
+      <div class="sidebar-footnote"><span class="privacy-dot"></span><span>Private workspace<br><small>Conversations stay in this session</small></span></div>
+    </aside>
+
+    <section class="chat-workspace" aria-label="AI Coach chat">
+      <header class="chat-toolbar">
+        <button class="mobile-panel-button" type="button" aria-label="Open conversation history" (click)="historyOpen = true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="chat-heading">
+          <span class="coach-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+          </span>
+          <div><h2>AI Coach</h2><p>{{ activeSpecialist?.name ?? 'Your personal fitness companion' }}</p></div>
+        </div>
+        <span class="preview-status"><i></i> UI preview</span>
+        <button class="mobile-panel-button context-toggle" type="button" aria-label="Open coaching context" (click)="contextOpen = true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 1.5"/><circle cx="12" cy="12" r="9"/></svg>
+        </button>
       </header>
 
-      <div class="chat-body" aria-live="polite">
+      <div #messageList class="message-list" aria-live="polite">
         @if (messages.length === 0) {
-          <div class="welcome-message">
-            <span class="welcome-kicker"><i>✳</i> A FRESH START</span>
-            <h3>Hi there. What would you like<br>to feel better about today?</h3>
-            <p>Choose a specialist to open a focused workspace, or start with a prompt. Replies are sample UI previews—not personalized advice.</p>
-            <span class="suggestion-label">A FEW PLACES WE CAN BEGIN</span>
-            <div class="prompt-grid">
+          <div class="empty-state">
+            <span class="empty-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+            </span>
+            <p class="empty-eyebrow">A FRESH START</p>
+            <h3>What would you like to work on?</h3>
+            <p class="empty-description">Choose a specialist or start with a prompt. Replies shown here are local UI previews, not personalized advice.</p>
+            <div class="suggested-prompts">
               @for (prompt of prompts; track prompt; let index = $index) {
-                <button class="prompt-chip" [class]="index < 2 ? 'prompt-chip nutrition-prompt' : 'prompt-chip'" type="button" (click)="usePrompt(prompt)">
-                  <span class="prompt-index">0{{ index + 1 }}</span>{{ prompt }}<span class="prompt-arrow" aria-hidden="true">↗</span>
+                <button class="suggested-prompt" type="button" (click)="usePrompt(prompt)">
+                  <span class="prompt-symbol" aria-hidden="true">{{ index < 2 ? '◌' : '↗' }}</span><span>{{ prompt }}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </button>
               }
             </div>
@@ -68,78 +90,87 @@
           <div class="conversation">
             @for (message of messages; track message.id) {
               <article class="conversation-turn">
-                <div class="user-message"><span class="user-avatar">S</span><div><small>YOU</small><p>{{ message.text }}</p></div></div>
-                @if (message.response) {
+                <div class="user-message">
+                  <span class="user-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                  <div><small>You</small><p>{{ message.text }}</p></div>
+                </div>
+                @if (message.response || message.markdown) {
                   <div class="assistant-message">
-                    <span class="assistant-avatar" aria-hidden="true">✳</span>
+                    <span class="assistant-avatar" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+                    </span>
                     <div class="assistant-content">
-                      <div class="assistant-label"><strong>FitMind Coach</strong><span>DEMO RESPONSE · NOT PERSONALIZED</span></div>
-                      @switch (message.response) {
-                        @case ('nutrition') {
-                          <div class="rich-card nutrition-response">
-                            <div class="response-title"><span class="response-icon">◉</span><div><small>NUTRITION SNAPSHOT</small><h4>A balanced day, made simple.</h4></div><span class="sample-stamp">SAMPLE</span></div>
-                            <p class="response-copy">An example meal rhythm to inspire—not a prescribed meal plan or analysis.</p>
-                            <div class="calorie-summary"><strong>1,850 <small>kcal</small></strong><span>ILLUSTRATIVE DAILY EXAMPLE</span></div>
-                            <div class="macro-cards">
-                              <div><i class="macro-protein"></i><span>PROTEIN</span><strong>110g</strong></div>
-                              <div><i class="macro-carbs"></i><span>CARBS</span><strong>210g</strong></div>
-                              <div><i class="macro-fats"></i><span>FATS</span><strong>62g</strong></div>
-                            </div>
-                            <div class="meal-suggestion"><span>01</span><p><strong>Start with something satisfying</strong><small>Try oats, berries and a protein source as an example breakfast.</small></p><span class="meal-time">BREAKFAST</span></div>
-                          </div>
-                        }
-                        @case ('workout') {
-                          <div class="rich-card workout-response">
-                            <div class="response-title"><span class="response-icon">↗</span><div><small>WORKOUT IDEA</small><h4>A steady full-body session</h4></div><span class="sample-stamp">SAMPLE</span></div>
-                            <p class="response-copy">A general example to discuss with a qualified professional and adapt to your own ability.</p>
-                            <div class="workout-stats"><span><small>TIME</small><strong>25 min</strong></span><i></i><span><small>EFFORT</small><strong>Moderate</strong></span><i></i><span><small>FOCUS</small><strong>Full body</strong></span></div>
-                            <div class="exercise-list"><span><i>01</i> Easy warm-up <small>5 min</small></span><span><i>02</i> Bodyweight sit-to-stand <small>3 × 8</small></span><span><i>03</i> Incline push-up <small>3 × 8</small></span><span><i>04</i> Cool-down stretch <small>5 min</small></span></div>
-                          </div>
-                        }
-                        @case ('recovery') {
-                          <div class="rich-card recovery-response">
-                            <div class="response-title"><span class="response-icon">☾</span><div><small>RECOVERY CHECK-IN</small><h4>Make room for a reset.</h4></div><span class="sample-stamp">SAMPLE</span></div>
-                            <p class="response-copy">Sleep and recovery need personal context. Here are gentle reflection points—not an assessment.</p>
-                            <div class="recovery-insight"><span class="insight-glyph">✦</span><p><strong>Notice your own patterns</strong><small>How rested do you feel? Has your routine changed? A simple journal can help you reflect.</small></p></div>
-                            <div class="recovery-tags"><span>WIND-DOWN ROUTINE</span><span>GENTLE MOVEMENT</span><span>CONSISTENT SLEEP</span></div>
-                          </div>
-                        }
-                        @case ('goals') {
-                          <div class="rich-card goals-response">
-                            <div class="response-title"><span class="response-icon">◎</span><div><small>PROGRESS REFLECTION</small><h4>Make the next step manageable.</h4></div><span class="sample-stamp">SAMPLE</span></div>
-                            <p class="response-copy">A simple goal framework to adapt to your life. These milestones are only illustrative.</p>
-                            <div class="goal-progress"><div class="goal-track"><i></i></div><strong>WEEKLY RHYTHM <span>3 / 4 DAYS</span></strong></div>
-                            <div class="goal-next"><span>YOUR NEXT SMALL WIN</span><strong>Choose one activity you can repeat this week.</strong><small>Start with what feels realistic, then adjust as you go.</small></div>
-                          </div>
-                        }
-                        @default {
-                          <div class="rich-card general-response">
-                            <div class="response-title"><span class="response-icon">✳</span><div><small>A THOUGHTFUL START</small><h4>Let's take it one step at a time.</h4></div><span class="sample-stamp">SAMPLE</span></div>
-                            <p class="response-copy">Your message is shown in this local UI preview. Connect a coach service in a future implementation to receive a real response.</p>
-                          </div>
+                      <div class="assistant-label"><strong>{{ activeSpecialist?.name ?? 'FitMind AI Coach' }}</strong><span>LOCAL SAMPLE</span></div>
+                      @if (message.markdown) {
+                        <div class="markdown-response" [innerHTML]="formatMarkdown(message.markdown)"></div>
+                      } @else {
+                        @switch (message.response) {
+                          @case ('nutrition') {
+                            <div class="sample-response"><h3>A balanced day, made simple.</h3><p>An illustrative meal rhythm—not a prescribed plan or nutrition analysis.</p><ul><li>Start with a meal that includes a protein source.</li><li>Build variety with fruits, vegetables, and whole grains.</li></ul></div>
+                          }
+                          @case ('workout') {
+                            <div class="sample-response"><h3>A steady full-body session</h3><p>A general example to discuss with a qualified professional and adapt to your own ability.</p><ol><li>Easy warm-up · 5 minutes</li><li>Bodyweight sit-to-stand · 3 × 8</li><li>Incline push-up · 3 × 8</li><li>Cool-down stretch · 5 minutes</li></ol></div>
+                          }
+                          @case ('recovery') {
+                            <div class="sample-response"><h3>Make room for a reset.</h3><p>Sleep and recovery need personal context. These are reflection points, not an assessment.</p><ul><li>Notice how rested you feel.</li><li>Reflect on changes in your usual routine.</li><li>Consider a consistent, calming wind-down.</li></ul></div>
+                          }
+                          @case ('goals') {
+                            <div class="sample-response"><h3>Make the next step manageable.</h3><p>Choose one activity that feels realistic to repeat this week, then adjust as you go.</p></div>
+                          }
+                          @default {
+                            <div class="sample-response"><h3>Let's take it one step at a time.</h3><p>This is a local UI preview. No AI service is currently connected to this page.</p></div>
+                          }
                         }
                       }
                     </div>
                   </div>
                 }
               </article>
-              }
-              @if (isThinking) {
-                <div class="assistant-message thinking-message" role="status" aria-label="Preparing a sample response">
-                  <span class="assistant-avatar" aria-hidden="true">✳</span><div class="thinking-bubble"><span></span><span></span><span></span><small>Preparing a sample preview</small></div>
-                </div>
-              }
+            }
+            @if (isThinking) {
+              <div class="assistant-message thinking-message" role="status" aria-label="Preparing a local sample response">
+                <span class="assistant-avatar" aria-hidden="true">✳</span>
+                <div class="thinking-bubble"><span></span><span></span><span></span><small>Preparing preview</small></div>
+              </div>
+            }
           </div>
         }
       </div>
 
       <form class="composer" (ngSubmit)="submitMessage()">
         <label class="sr-only" for="coach-message">Message FitMind AI Coach</label>
-        <textarea id="coach-message" name="message" [(ngModel)]="draft" rows="1" placeholder="Ask about your routine, training, or nutrition..." (keydown.enter)="submitMessage(); $event.preventDefault()"></textarea>
-        <button type="submit" [disabled]="!draft.trim() || isThinking" aria-label="Send message">↑</button>
-        <p><span>✳</span> UI preview only · No messages are sent to a service.</p>
+        <textarea id="coach-message" name="message" [(ngModel)]="draft" rows="1" placeholder="Ask about your routine, training, or nutrition..." (keydown.enter)="onComposerKeydown($event)"></textarea>
+        <div class="composer-footer"><span>Enter to send · Shift + Enter for a new line</span><button type="submit" [disabled]="!draft.trim() || isThinking" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
       </form>
     </section>
-    <p class="page-note">FitMind coach replies and health values on this page are illustrative UI samples, not medical or personalized advice.</p>
+
+    <aside class="context-sidebar" [class.mobile-open]="contextOpen" aria-label="Coaching context">
+      <div class="context-header"><div><span class="section-caption">YOUR CONTEXT</span><h2>Personalize your coaching</h2></div><button class="context-close mobile-panel-button" type="button" aria-label="Close coaching context" (click)="contextOpen = false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <section class="profile-context">
+        <span class="context-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+        <div><strong>Profile</strong><small>No profile connected</small></div>
+      </section>
+      <div class="context-facts">
+        <div class="context-fact"><span>Fitness goal</span><strong>Not provided</strong></div>
+        <div class="context-fact"><span>Fitness level</span><strong>Not provided</strong></div>
+        <div class="context-fact"><span>Relevant details</span><strong>None available</strong></div>
+      </div>
+      <section class="active-specialist-card">
+        <span class="section-caption">ACTIVE SPECIALIST</span>
+        @if (activeSpecialist) {
+          <div class="active-specialist"><span class="active-specialist-icon">{{ activeSpecialist.icon === 'dumbbell' ? '↗' : activeSpecialist.icon === 'apple' ? '◉' : activeSpecialist.icon === 'moon' ? '☾' : '◎' }}</span><span><strong>{{ activeSpecialist.name }}</strong><small>{{ activeSpecialist.detail }}</small></span></div>
+        } @else {
+          <p class="no-specialist">Select a specialist to focus your conversation.</p>
+        }
+      </section>
+      <section class="quick-actions">
+        <span class="section-caption">QUICK ACTIONS</span>
+        <button type="button" (click)="usePrompt('Recommend a workout for today.')"><span>↗</span> Plan a workout</button>
+        <button type="button" (click)="usePrompt('Create my daily diet plan.')"><span>◉</span> Explore nutrition</button>
+        <button type="button" (click)="usePrompt('Analyse my sleep and recovery.')"><span>☾</span> Check recovery</button>
+      </section>
+      <app-coach-context (reportSelected)="selectBloodReport($event)" [reportName]="reportName" [reportNotice]="reportNotice"></app-coach-context>
+      <p class="context-disclaimer">No personal profile information is connected. Health suggestions shown in this preview are illustrative only.</p>
+    </aside>
   </div>
 </app-shell>
