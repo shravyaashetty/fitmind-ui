@@ -36,9 +36,11 @@ onLogin(): void {
     password: this.password
   }).subscribe({
     next: (response) => {
-      console.log('Login successful!');
+      console.info('[Auth] Login succeeded.');
+      console.info('[Auth] Login response contains access_token:', Boolean(response?.access_token));
 
       this.auth.saveTokens(response);
+      console.info('[Auth] Access token available after save:', Boolean(this.auth.getAccessToken()));
       this.isLoading = false;
 
       this.router.navigateByUrl('/dashboard');

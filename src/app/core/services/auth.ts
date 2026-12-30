@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../api.config';
 
 // Login request
 export interface LoginRequest {
@@ -40,7 +41,7 @@ export class Auth {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8000/api/v1/auth';
+  private apiUrl = `${API_BASE_URL}/api/v1/auth`;
 
   private accessToken: string | null = null;
   private refreshToken: string | null = null;
@@ -60,6 +61,7 @@ export class Auth {
   }
 
   saveTokens(response: TokenResponse): void {
+    console.debug('[Auth] saveTokens received access token:', Boolean(response?.access_token));
     this.accessToken = response.access_token;
     this.refreshToken = response.refresh_token;
   }

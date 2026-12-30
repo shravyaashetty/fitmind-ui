@@ -62,7 +62,7 @@
           </span>
           <div><h2>AI Coach</h2><p>{{ activeSpecialist?.name ?? 'Your personal fitness companion' }}</p></div>
         </div>
-        <span class="preview-status"><i></i> UI preview</span>
+        <span class="preview-status"><i></i> AI assistant</span>
         <button class="mobile-panel-button context-toggle" type="button" aria-label="Open coaching context" (click)="contextOpen = true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 1.5"/><circle cx="12" cy="12" r="9"/></svg>
         </button>
@@ -76,7 +76,7 @@
             </span>
             <p class="empty-eyebrow">A FRESH START</p>
             <h3>What would you like to work on?</h3>
-            <p class="empty-description">Choose a specialist or start with a prompt. Replies shown here are local UI previews, not personalized advice.</p>
+            <p class="empty-description">Choose a specialist or start with a prompt to begin your coaching conversation.</p>
             <div class="suggested-prompts">
               @for (prompt of prompts; track prompt; let index = $index) {
                 <button class="suggested-prompt" type="button" (click)="usePrompt(prompt)">
@@ -94,33 +94,22 @@
                   <span class="user-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
                   <div><small>You</small><p>{{ message.text }}</p></div>
                 </div>
-                @if (message.response || message.markdown) {
+                @if (message.markdown !== undefined || message.error) {
                   <div class="assistant-message">
                     <span class="assistant-avatar" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
                     </span>
                     <div class="assistant-content">
-                      <div class="assistant-label"><strong>{{ activeSpecialist?.name ?? 'FitMind AI Coach' }}</strong><span>LOCAL SAMPLE</span></div>
+                      <div class="assistant-label"><strong>{{ activeSpecialist?.name ?? 'FitMind AI Coach' }}</strong></div>
                       @if (message.markdown) {
                         <div class="markdown-response" [innerHTML]="formatMarkdown(message.markdown)"></div>
+                      } @else if (message.error) {
+                        <div class="sample-response" role="alert">
+                          <p>{{ message.error }}</p>
+                          <button class="suggested-prompt" type="button" (click)="retryMessage(message)">Try again</button>
+                        </div>
                       } @else {
-                        @switch (message.response) {
-                          @case ('nutrition') {
-                            <div class="sample-response"><h3>A balanced day, made simple.</h3><p>An illustrative meal rhythm—not a prescribed plan or nutrition analysis.</p><ul><li>Start with a meal that includes a protein source.</li><li>Build variety with fruits, vegetables, and whole grains.</li></ul></div>
-                          }
-                          @case ('workout') {
-                            <div class="sample-response"><h3>A steady full-body session</h3><p>A general example to discuss with a qualified professional and adapt to your own ability.</p><ol><li>Easy warm-up · 5 minutes</li><li>Bodyweight sit-to-stand · 3 × 8</li><li>Incline push-up · 3 × 8</li><li>Cool-down stretch · 5 minutes</li></ol></div>
-                          }
-                          @case ('recovery') {
-                            <div class="sample-response"><h3>Make room for a reset.</h3><p>Sleep and recovery need personal context. These are reflection points, not an assessment.</p><ul><li>Notice how rested you feel.</li><li>Reflect on changes in your usual routine.</li><li>Consider a consistent, calming wind-down.</li></ul></div>
-                          }
-                          @case ('goals') {
-                            <div class="sample-response"><h3>Make the next step manageable.</h3><p>Choose one activity that feels realistic to repeat this week, then adjust as you go.</p></div>
-                          }
-                          @default {
-                            <div class="sample-response"><h3>Let's take it one step at a time.</h3><p>This is a local UI preview. No AI service is currently connected to this page.</p></div>
-                          }
-                        }
+                        <div class="sample-response"><p>The AI Coach did not return a response. Please try again.</p></div>
                       }
                     </div>
                   </div>
@@ -128,9 +117,9 @@
               </article>
             }
             @if (isThinking) {
-              <div class="assistant-message thinking-message" role="status" aria-label="Preparing a local sample response">
+              <div class="assistant-message thinking-message" role="status" aria-label="Waiting for an AI Coach response">
                 <span class="assistant-avatar" aria-hidden="true">✳</span>
-                <div class="thinking-bubble"><span></span><span></span><span></span><small>Preparing preview</small></div>
+                <div class="thinking-bubble"><span></span><span></span><span></span><small>Getting a response</small></div>
               </div>
             }
           </div>
@@ -170,7 +159,7 @@
         <button type="button" (click)="usePrompt('Analyse my sleep and recovery.')"><span>☾</span> Check recovery</button>
       </section>
       <app-coach-context (reportSelected)="selectBloodReport($event)" [reportName]="reportName" [reportNotice]="reportNotice"></app-coach-context>
-      <p class="context-disclaimer">No personal profile information is connected. Health suggestions shown in this preview are illustrative only.</p>
+      <p class="context-disclaimer">Only messages you send are included in AI Coach requests.</p>
     </aside>
   </div>
 </app-shell>

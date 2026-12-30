@@ -1,21 +1,21 @@
-import { ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AiCoach, AiCoachRequestError } from '../../core/services/ai-coach';
 import { AppShell } from '../../shared/app-shell/app-shell';
 import { CoachContext, COACH_SPECIALISTS, type Specialist } from './coach-context/coach-context';
-
-type ResponseKind = 'nutrition' | 'workout' | 'recovery' | 'goals' | 'general';
 
 interface ConversationMessage {
   id: number;
   text: string;
-  response?: ResponseKind;
-  markdown?: string;
+  markdown?: string | null;
+  error?: string;
 }
 
 interface Conversation {
   id: number;
   title: string;
   updatedAt: Date;
+  threadId: string | null;
   messages: ConversationMessage[];
   specialist: Specialist | null;
 }
@@ -26,9 +26,10 @@ interface Conversation {
   templateUrl: './coach.html',
   styleUrl: './coach.scss'
 })
-export class Coach implements OnDestroy {
+export class Coach {
   @ViewChild('messageList') private messageList?: ElementRef<HTMLElement>;
   private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly aiCoach = inject(AiCoach);
 
   draft = '';
   reportName = '';
@@ -39,12 +40,11 @@ export class Coach implements OnDestroy {
 
   private nextMessageId = 1;
   private nextConversationId = 2;
-  private readonly responseTimers = new Map<number, ReturnType<typeof setTimeout>>();
-  private readonly thinkingConversations = new Set<number>();
+  private readonly pendingConversations = new Set<number>();
 
   readonly specialists = COACH_SPECIALISTS;
   readonly conversations: Conversation[] = [
-    { id: 1, title: 'New conversation', updatedAt: new Date(), messages: [], specialist: null }
+    { id: 1, title: 'New conversation', updatedAt: new Date(), threadId: null, messages: [], specialist: null }
   ];
   activeConversationId = 1;
 
@@ -69,7 +69,7 @@ export class Coach implements OnDestroy {
   }
 
   get isThinking(): boolean {
-    return this.thinkingConversations.has(this.activeConversationId);
+    return this.pendingConversations.has(this.activeConversationId);
   }
 
   usePrompt(prompt: string): void {
@@ -89,6 +89,7 @@ export class Coach implements OnDestroy {
   }
 
   submitMessage(): void {
+    console.info('[AI Coach] Send message triggered');
     const text = this.draft.trim();
     if (!text || this.isThinking) return;
 
@@ -100,18 +101,14 @@ export class Coach implements OnDestroy {
     }
     conversation.updatedAt = new Date();
     this.draft = '';
-    this.thinkingConversations.add(conversation.id);
-    this.scrollToLatest();
+    this.requestResponse(conversation, message);
+  }
 
-    const timer = setTimeout(() => {
-      message.response = this.responseKindFor(message.text);
-      conversation.updatedAt = new Date();
-      this.responseTimers.delete(conversation.id);
-      this.thinkingConversations.delete(conversation.id);
-      this.changeDetector.markForCheck();
-      this.scrollToLatest();
-    }, 850);
-    this.responseTimers.set(conversation.id, timer);
+  retryMessage(message: ConversationMessage): void {
+    if (this.isThinking || !message.error) return;
+    message.error = undefined;
+    message.markdown = undefined;
+    this.requestResponse(this.activeConversation, message);
   }
 
   onComposerKeydown(event: Event): void {
@@ -125,6 +122,7 @@ export class Coach implements OnDestroy {
       id: this.nextConversationId++,
       title: 'New conversation',
       updatedAt: new Date(),
+      threadId: null,
       messages: [],
       specialist: null
     };
@@ -241,10 +239,6 @@ export class Coach implements OnDestroy {
     this.reportNotice = 'Selected on this device only. Nothing has been uploaded.';
   }
 
-  ngOnDestroy(): void {
-    this.responseTimers.forEach(timer => clearTimeout(timer));
-  }
-
   private scrollToLatest(): void {
     setTimeout(() => {
       const element = this.messageList?.nativeElement;
@@ -253,12 +247,33 @@ export class Coach implements OnDestroy {
     });
   }
 
-  private responseKindFor(text: string): ResponseKind {
-    const prompt = text.toLowerCase();
-    if (prompt.includes('diet') || prompt.includes('nutrition') || prompt.includes('deficien')) return 'nutrition';
-    if (prompt.includes('workout') || prompt.includes('exercise') || prompt.includes('training')) return 'workout';
-    if (prompt.includes('sleep') || prompt.includes('recover') || prompt.includes('rest')) return 'recovery';
-    if (prompt.includes('goal') || prompt.includes('progress') || prompt.includes('routine')) return 'goals';
-    return 'general';
+  private requestResponse(conversation: Conversation, message: ConversationMessage): void {
+    this.pendingConversations.add(conversation.id);
+    this.changeDetector.markForCheck();
+    this.scrollToLatest();
+
+    this.aiCoach.chat({ thread_id: conversation.threadId, message: message.text }).subscribe({
+      next: response => {
+        conversation.threadId = response.thread_id;
+        message.markdown = response.final_response;
+        if (!response.final_response?.trim()) {
+          message.error = 'The AI Coach did not return a response. Please try again.';
+        }
+        conversation.updatedAt = new Date();
+        this.finishRequest(conversation);
+      },
+      error: (error: unknown) => {
+        message.error = error instanceof AiCoachRequestError
+          ? error.message
+          : 'The AI Coach could not respond right now. Please try again.';
+        this.finishRequest(conversation);
+      }
+    });
+  }
+
+  private finishRequest(conversation: Conversation): void {
+    this.pendingConversations.delete(conversation.id);
+    this.changeDetector.markForCheck();
+    if (conversation.id === this.activeConversationId) this.scrollToLatest();
   }
 }

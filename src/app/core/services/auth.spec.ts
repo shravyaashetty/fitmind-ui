@@ -13,4 +13,14 @@ describe('Auth', () => {
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
+
+  it('returns the access token received by saveTokens', () => {
+    service.saveTokens({
+      access_token: 'test-access-token',
+      refresh_token: 'test-refresh-token',
+      token_type: 'bearer'
+    });
+
+    expect(Boolean(service.getAccessToken())).toBe(true);
+  });
 });
